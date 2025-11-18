@@ -1,7 +1,6 @@
 certs/
 .env
 .env.example
-Capstone.png
 .venv/
 cdk.out/
 __pycache__/

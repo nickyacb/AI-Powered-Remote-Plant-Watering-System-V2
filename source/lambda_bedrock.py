@@ -7,8 +7,6 @@ from datetime import datetime
 bedrock = boto3.client('bedrock-runtime', region_name='us-east-1')
 iot_client = boto3.client('iot-data', region_name='us-east-1')
 dynamodb = boto3.resource('dynamodb', region_name='us-east-1')
-lambda_client = boto3.client('lambda', region_name='us-east-1')
-iot_shadow_client = boto3.client('iot-data', region_name='us-east-1')
 
 def get_latest_sensor_data():
     try:
@@ -46,27 +44,7 @@ def get_device_status_with_time():
         print(f"Error checking connection: {e}")
         return "unknown", "status unavailable"
 
-def get_shadow_data():
-    try:
-        response = iot_shadow_client.get_thing_shadow(thingName='raspberry_pi')
-        shadow = json.loads(response['payload'].read())
-        return shadow.get('state', {}).get('reported', {})
-    except Exception as e:
-        print(f"Error getting shadow: {e}")
-        return None
 
-def get_sensor_data_with_fallback():
-    # Try live data first
-    live_data = get_latest_sensor_data()
-    if live_data:
-        return live_data, "live"
-    
-    # Fallback to shadow data
-    shadow_data = get_shadow_data()
-    if shadow_data and 'moisture' in shadow_data:
-        return shadow_data, "shadow"
-    
-    return None, "unavailable"
 
 def lambda_handler(event, context):
     # Extract message and conversation history from IoT event

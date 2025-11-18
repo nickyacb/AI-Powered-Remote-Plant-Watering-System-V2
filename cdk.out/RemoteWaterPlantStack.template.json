@@ -1,0 +1,321 @@
+{
+ "Resources": {
+  "SensorData70B4AF62": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "device_id",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "timestamp",
+      "AttributeType": "N"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "device_id",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "timestamp",
+      "KeyType": "RANGE"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/SensorData/Resource"
+   }
+  },
+  "BedrockLambdaServiceRoleE2062991": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/BedrockLambda/ServiceRole/Resource"
+   }
+  },
+  "BedrockLambdaServiceRoleDefaultPolicyD8608AE4": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "bedrock:InvokeModel",
+        "iot:Publish"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "SensorData70B4AF62",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "BedrockLambdaServiceRoleDefaultPolicyD8608AE4",
+    "Roles": [
+     {
+      "Ref": "BedrockLambdaServiceRoleE2062991"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/BedrockLambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "BedrockLambdaC6729693": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-124355653511-us-east-1",
+     "S3Key": "80b8622d3a26d0183950d0742b2ca8f80a912acad1a175444c616fdce276bd90.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "SensorData70B4AF62"
+      }
+     }
+    },
+    "Handler": "lambda_bedrock.lambda_handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "BedrockLambdaServiceRoleE2062991",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.9"
+   },
+   "DependsOn": [
+    "BedrockLambdaServiceRoleDefaultPolicyD8608AE4",
+    "BedrockLambdaServiceRoleE2062991"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/BedrockLambda/Resource",
+    "aws:asset:path": "asset.80b8622d3a26d0183950d0742b2ca8f80a912acad1a175444c616fdce276bd90",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "BedrockLambdaLogGroup92CF80B9": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "BedrockLambdaC6729693"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/BedrockLambda/LogGroup/Resource"
+   }
+  },
+  "SensorDataHandlerServiceRoleC00A8C0B": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/SensorDataHandler/ServiceRole/Resource"
+   }
+  },
+  "SensorDataHandlerServiceRoleDefaultPolicyD6B55F8B": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:PutItem",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "SensorData70B4AF62",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "SensorDataHandlerServiceRoleDefaultPolicyD6B55F8B",
+    "Roles": [
+     {
+      "Ref": "SensorDataHandlerServiceRoleC00A8C0B"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/SensorDataHandler/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "SensorDataHandler09D865E7": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-124355653511-us-east-1",
+     "S3Key": "80b8622d3a26d0183950d0742b2ca8f80a912acad1a175444c616fdce276bd90.zip"
+    },
+    "Handler": "lambda_sensor_data_to_dynamo.lambda_handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "SensorDataHandlerServiceRoleC00A8C0B",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.9"
+   },
+   "DependsOn": [
+    "SensorDataHandlerServiceRoleDefaultPolicyD6B55F8B",
+    "SensorDataHandlerServiceRoleC00A8C0B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/SensorDataHandler/Resource",
+    "aws:asset:path": "asset.80b8622d3a26d0183950d0742b2ca8f80a912acad1a175444c616fdce276bd90",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "SensorDataHandlerLogGroupF0186942": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "SensorDataHandler09D865E7"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/SensorDataHandler/LogGroup/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/9VUTU/jMBD9LfiIXAOt9sItRQWhBZRNuwdUVZVrm9Rbx45sZ1eR5f++tuMgUAVCggsnO+/Nx5sZT6ZoevEDnZ/gf2ZC6GEi+A65pcXkAAO0dbSXuFE0gCu8E2ztQIu15ZYr+ZP14NKBwDNwCU4BBLZv43UJPARGafumxUO02HEhuKzvFY1QWTxuy0W1rRa/fi+WK+A38OpJpqQeCtzsKEbuupMkpg4ymPzLtZINkzbHJkOgeN1jSQXT+Ut30vIswUMHMKWLl97rZHUKNpH8WJQkblTjIccNcpVK/cHGdA2j81R6q7kkvMWiIER1z1IHm+hQpAhZGmiwxDWjpRKccGaCNPcK6wudbTe5kJUqxxSDRfTJrA1j3N/K0GT2zI1lvk++H/cz7DdvTpp7lAYHPD2d0WGlInMU5ximNGyYZfH1mVed+yz8VWpSmUOFHprZNoyEWYOKeIRvNO/Igdk5Nmy9gULVBrk7Vd9o1bVhKCJfH/CLpTsGU5LRzXtYMaM6Tdi4jmklYcoZBNbhV+Fh2du9kmczdDFFs5M/hvNJ3ktUDed/zCss1NEEAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "RemoteWaterPlantStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

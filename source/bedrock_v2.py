@@ -2,8 +2,13 @@ import boto3
 import json
 import threading
 import time
+import os
+from dotenv import load_dotenv
 from awsiot import mqtt_connection_builder
 from awscrt import io, mqtt
+
+# Load environment variables
+load_dotenv()
 
 # Create IoT client
 iot_client = boto3.client('iot-data', region_name='us-east-1')
@@ -15,7 +20,7 @@ client_bootstrap = io.ClientBootstrap(event_loop_group, host_resolver)
 
 # Build MQTT connection
 mqtt_connection = mqtt_connection_builder.mtls_from_path(
-    endpoint="a1z8goyclzhaq8-ats.iot.us-east-1.amazonaws.com",
+    endpoint=os.getenv('IOT_ENDPOINT', 'your-iot-endpoint.iot.us-east-1.amazonaws.com'),
     cert_filepath="certs/device.pem.crt",
     pri_key_filepath="certs/private.pem.key",
     ca_filepath="certs/AmazonRootCA1.pem",

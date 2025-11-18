@@ -1,31 +1,31 @@
 {
   "version": "48.0.0",
   "files": {
-    "80b8622d3a26d0183950d0742b2ca8f80a912acad1a175444c616fdce276bd90": {
+    "ab4bde6089bc6cdcee7624bc0cba7f8dc1e0c28d6649a054bfae554cc6e98d52": {
       "displayName": "BedrockLambda/Code",
       "source": {
-        "path": "asset.80b8622d3a26d0183950d0742b2ca8f80a912acad1a175444c616fdce276bd90",
+        "path": "asset.ab4bde6089bc6cdcee7624bc0cba7f8dc1e0c28d6649a054bfae554cc6e98d52",
         "packaging": "zip"
       },
       "destinations": {
-        "124355653511-us-east-1-36ebae77": {
+        "124355653511-us-east-1-6dde7b2d": {
           "bucketName": "cdk-hnb659fds-assets-124355653511-us-east-1",
-          "objectKey": "80b8622d3a26d0183950d0742b2ca8f80a912acad1a175444c616fdce276bd90.zip",
+          "objectKey": "ab4bde6089bc6cdcee7624bc0cba7f8dc1e0c28d6649a054bfae554cc6e98d52.zip",
           "region": "us-east-1",
           "assumeRoleArn": "arn:${AWS::Partition}:iam::124355653511:role/cdk-hnb659fds-file-publishing-role-124355653511-us-east-1"
         }
       }
     },
-    "10b5f680000d4bb709e55f7783aacc5a63758043b8548a2d223552819943bca7": {
+    "37fa9275c9720a202fb5c25c68ebd71374b3d9b71b41029948a24c63e13994a6": {
       "displayName": "RemoteWaterPlantStack Template",
       "source": {
         "path": "RemoteWaterPlantStack.template.json",
         "packaging": "file"
       },
       "destinations": {
-        "124355653511-us-east-1-6f36afbb": {
+        "124355653511-us-east-1-2397b569": {
           "bucketName": "cdk-hnb659fds-assets-124355653511-us-east-1",
-          "objectKey": "10b5f680000d4bb709e55f7783aacc5a63758043b8548a2d223552819943bca7.json",
+          "objectKey": "37fa9275c9720a202fb5c25c68ebd71374b3d9b71b41029948a24c63e13994a6.json",
           "region": "us-east-1",
           "assumeRoleArn": "arn:${AWS::Partition}:iam::124355653511:role/cdk-hnb659fds-file-publishing-role-124355653511-us-east-1"
         }

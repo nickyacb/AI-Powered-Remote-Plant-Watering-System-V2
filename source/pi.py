@@ -20,10 +20,10 @@ host_resolver = io.DefaultHostResolver(event_loop_group)
 client_bootstrap = io.ClientBootstrap(event_loop_group, host_resolver)
 
 mqtt_connection = mqtt_connection_builder.mtls_from_path(
-    endpoint=os.getenv('IOT_ENDPOINT', 'your-iot-endpoint.iot.us-east-1.amazonaws.com'),
-    cert_filepath="certs/device.pem.crt",
-    pri_key_filepath="certs/private.pem.key",
-    ca_filepath="certs/AmazonRootCA1.pem",
+    endpoint=os.getenv('IOT_ENDPOINT'),
+    cert_filepath="../certs/device.pem.crt",
+    pri_key_filepath="../certs/private.pem.key",
+    ca_filepath="../certs/AmazonRootCA1.pem",
     client_bootstrap=client_bootstrap,
     client_id="raspberry_pi",
     clean_session=False,

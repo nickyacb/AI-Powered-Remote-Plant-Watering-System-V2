@@ -205,3 +205,4 @@ python3 raspberry_pi_controller.py
 ---
 
 *This project demonstrates practical IoT implementation, cloud architecture design, and AI integration - showcasing skills in AWS services, Python development, hardware integration, and system design.*
+# AI-Powered-Remote-Plant-Watering-System-V2

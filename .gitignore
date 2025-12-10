@@ -37,6 +37,12 @@ env/
 cdk.out/
 node_modules/
 
+# AWS Composer
+aws-composer/
+
+# Batch files
+source.bat
+
 # IDE
 .vscode/
 .idea/
